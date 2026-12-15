@@ -222,7 +222,7 @@ class CrystalCaveEnvironment(Environment):
 
 
 # ============================================================
-# AGENTS (Q1.1)
+# AGENTS (PART 1)
 # ============================================================
 
 class SimpleReflexCaveAgent:
@@ -363,14 +363,14 @@ class GoalBasedCaveAgent(ModelBasedCaveAgent):
 
 
 # ====================================================================================================================
-# Q1.1 — MAIN EXECUTION
+# PART 1 — AGENT TRIALS
 # ====================================================================================================================
 
-def question_1_1():
+def run_agent_trials():
 
     random.seed(42)     # To keep a fixed randomness for each agent amd run fair trials
     print("="*70)
-    print("ASSIGNMENT 1 - QUESTION 1.1")
+    print("PART 1 - AGENT TRIALS")
     print("\n Welcome to the Game - Crystal Cave Explorer ")
     print("="*70)
 
@@ -412,7 +412,7 @@ def question_1_1():
 
 
 # ===================================================================================================================
-# Q1.2 — SEARCHING YOUR WORLD
+# PART 2 — SEARCHING THE WORLD
 # ===================================================================================================================
 
 class CaveSearchProblem(Problem):
@@ -487,9 +487,9 @@ def run_single_search(problem, algo_name, algo_fn, heuristic=None, mode=None):
 
     return {'algorithm': algo_name, 'path': path_nodes, 'path_len': len(path_nodes) if path_nodes else 0, 'cost': cost}
 
-def question_1_2():
+def run_search_benchmark():
     print("\n\n" + "="*70)
-    print("\n\nQUESTION 1.2\n")
+    print("\n\nPART 2 - SEARCH BENCHMARK\n")
     print("\n\n" + "="*70)
 
     print("\nSearching Your World — Uninformed vs Informed")
@@ -565,6 +565,6 @@ def question_1_2():
 
 if __name__ == '__main__':
 
-    question_1_1()
+    run_agent_trials()
 
-    question_1_2()
+    run_search_benchmark()

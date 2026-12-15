@@ -99,7 +99,7 @@ cd aima-python/<this-folder>
 python game.py
 ```
 
-This runs the Part 1 agent trials (`question_1_1()`) and then the Part 2 search benchmark (`question_1_2()`).
+This runs the Part 1 agent trials (`run_agent_trials()`) and then the Part 2 search benchmark (`run_search_benchmark()`).
 
 ## Acknowledgements
 
