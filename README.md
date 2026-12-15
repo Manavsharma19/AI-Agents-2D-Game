@@ -1,6 +1,5 @@
 # Crystal Cave Explorer: Agents and Search in a 2D Grid World
 
-**COMP9016 Knowledge Representation, Assignment 1** (MTU, Department of Computer Science)
 Manav Sharma
 
 In this project I built a 2D task environment called the *Crystal Cave*. I put three agent types in it and compared how they perform as the world grows. I then framed the cave as a formal search problem and benchmarked six search algorithms on it: three uninformed and three informed.
@@ -9,25 +8,17 @@ In this project I built a 2D task environment called the *Crystal Cave*. I put t
 
 | File | Description |
 | --- | --- |
-| `game.py` | All code for Q1.1 and Q1.2 in a single file. |
-| `Project Description.pdf` | The report, with the PEAS descriptions, results tables and discussion. |
+| `game.py` | All the code for both parts in a single file. |
+| `Project Description.pdf` | The project write-up, with the PEAS descriptions, results tables and discussion. |
 
-## Assignment brief
+## Project goals
 
-The assignment assesses three learning outcomes:
+The project explores how knowledge representation and search shape an agent's behaviour. It has two parts:
 
-- **LO1:** Appraise domain-specific formalisms used in knowledge representation schemes.
-- **LO2:** Compare and contrast current knowledge representation approaches in AI systems.
-- **LO3:** Select, apply and evaluate a knowledge representation scheme for a specified domain.
+1. **Part 1: Building the world.** Design a 2D game world with a clear task environment and win condition. Implement three agent types with increasing intelligence, describe each with PEAS, and evaluate their strengths and weaknesses across worlds of different sizes.
+2. **Part 2: Searching the world.** Formulate the game as a search problem with an initial state, actions, a transition model, a goal test and a path cost. Implement three uninformed and three informed search techniques and compare how well they suit the world.
 
-It has two parts:
-
-1. **Q1.1 Building your world.** Create a 2D world that hosts a game. Define the task environment and when the game is complete. Implement three different agent types and give a PEAS description for each. Critique each agent's advantages and disadvantages, show where it performs well or badly, and evaluate how it copes with worlds of different sizes.
-2. **Q1.2 Searching your world.** Formulate a problem statement with an initial state, actions, a transition model, a goal test and a path cost. Implement three uninformed and three informed search techniques, then discuss how appropriate each one is and what results it gave.
-
-Submission requirements: one `.py` file in which the two questions are wrapped in two functions called at the end of the file, and a report of at most 1,500 words and 7 pages in PDF. Code may use the [AIMA Python](https://github.com/aimacode/aima-python) libraries, imported from the parent directory.
-
-## Q1.1: The Crystal Cave world
+## Part 1: The Crystal Cave world
 
 The world is an N×N grid, loosely inspired by the Wumpus World. The agent starts at the entrance `(0, 0)`. Its goal is to find the **crystal**, pick it up and return to the entrance to **exit**.
 
@@ -74,7 +65,7 @@ All three agents share the same PEAS base:
 
 The reflex agent wanders and scales worst. The model-based agent does well on small grids but starts to fail at 5×5. The goal-based agent was the only one to win every trial, and planning helps it most on the largest grid.
 
-## Q1.2: Searching the world
+## Part 2: Searching the world
 
 ### Problem formulation
 
@@ -97,7 +88,7 @@ The benchmark uses a 5×5 world with seed 42, which places the crystal at `(0, 4
 | Informed | A* | 5 | 4 |
 | Informed | Hill Climbing | 1 (final state only) | N/A |
 
-The route to the goal is a straight, unobstructed corridor, so every complete method found the same optimal path. Depth-first search matched it only by chance. AIMA's `hill_climbing` returns only the final state, so it reports no path. The report explains why these methods would diverge on grids with obstacles or weighted tiles. In particular, uniform-cost search and A* would avoid penalty tiles if those tiles were given a higher cost. The report concludes that BFS is the reliable baseline and A* is the best general informed choice.
+The route to the goal is a straight, unobstructed corridor, so every complete method found the same optimal path. Depth-first search matched it only by chance. AIMA's `hill_climbing` returns only the final state, so it reports no path. The write-up explains why these methods would diverge on grids with obstacles or weighted tiles. In particular, uniform-cost search and A* would avoid penalty tiles if those tiles were given a higher cost. It concludes that BFS is the reliable baseline and A* is the best general informed choice.
 
 ## Running the code
 
@@ -108,8 +99,8 @@ cd aima-python/<this-folder>
 python game.py
 ```
 
-This runs `question_1_1()`, which plays the agent trials, and then `question_1_2()`, which runs the search benchmark.
+This runs the Part 1 agent trials (`question_1_1()`) and then the Part 2 search benchmark (`question_1_2()`).
 
 ## Acknowledgements
 
-The search algorithms (`breadth_first_graph_search`, `depth_first_graph_search`, `uniform_cost_search`, `greedy_best_first_graph_search`, `astar_search`, `hill_climbing`) and the `Problem` base class come from [aima-python](https://github.com/aimacode/aima-python), the code accompanying Russell & Norvig, *Artificial Intelligence: A Modern Approach*. The environment, game objects, agents, problem formulations and experiment harness were written for this assignment.
+The search algorithms (`breadth_first_graph_search`, `depth_first_graph_search`, `uniform_cost_search`, `greedy_best_first_graph_search`, `astar_search`, `hill_climbing`) and the `Problem` base class come from [aima-python](https://github.com/aimacode/aima-python), the code accompanying Russell & Norvig, *Artificial Intelligence: A Modern Approach*. The environment, game objects, agents, problem formulations and experiment harness are my own work for this project.
